@@ -64,6 +64,10 @@ The evaluated models gave very similar test-set results:
 
 Lasso Regression performed slightly better because it has the lowest RMSE and the highest R² score. However, the low R² values show that these models explain only about 5% of the variation in house prices. Better feature engineering or more advanced models could improve the predictions.
 
+## Conclusion
+
+This project used Linear Regression to predict house prices from property features. Lasso Regression performed slightly better than the other models, but all models had low R² scores. This shows that more useful features or advanced machine-learning models may be needed for better price predictions.
+
 ## Requirements
 
 - Python 3.10 or later
