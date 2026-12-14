@@ -1,83 +1,64 @@
-﻿# OIBSIP Internship Projects :
+# OIBSIP Data Analytics Internship Projects
 
-Four data analytics projects in Python, covering data cleaning, exploratory data analysis, customer segmentation and sentiment classification.
- 
-## Projects
- 
-| # | Project | Domain | Key techniques |
-|---|---|---|---|
-| 1 | [Customer Segmentation](Customer_Segmentation_RFM_analysis.ipynb) | E-commerce | RFM analysis, k-Means |
-| 2 | [Titanic Data Cleaning](Titanic_Data_Cleaning.ipynb) | Disaster survival | Missing values, outliers, data types |
-| 3 | [Superstore Sales Analysis](Superstore_Sales.ipynb) | Retail | EDA, time series, visualisation |
-| 4 | [Twitter Sentiment Analysis](Twitter_Sentiment_Analysis.ipynb) | NLP | TF-IDF, Naive Bayes, Logistic Regression |
- 
----
- 
-## 1. Customer Segmentation (RFM Analysis)
- 
-**Goal:** Group customers by buying behaviour and recommend a marketing action for each group.
- 
-**Approach:** Built Recency, Frequency and Monetary features from 250,000 transactions, standardised them with `StandardScaler`, and applied k-Means (K = 3) after reviewing the elbow and silhouette plots.
- 
-| Segment | Customers | Share | Recommended action |
-|---|---|---|---|
-| Casual Recent Buyers | 24,504 | 49.3% | Bundles, cross-selling, points programme |
-| Loyal Champions | 16,423 | 33.1% | Loyalty rewards, early access, referrals |
-| At-Risk / Lost | 8,746 | 17.6% | Low-cost win-back email with a limited-time offer |
- 
-## 2. Titanic Data Cleaning
- 
-**Goal:** Turn a raw dataset (891 rows, 12 columns) into an analysis-ready one.
- 
-- Filled missing `Age` (177) with the median, `Embarked` (2) with the mode, and `Cabin` (687) with "Unknown".
-- Checked for duplicate rows and IDs; none were found.
-- Standardised text formatting and added readable port names.
-- Detected outliers with the IQR method. `Age`, `SibSp` and `Parch` were retained, and a capped copy of `Fare` was added (maximum 512.33 → 65.63).
-- Corrected data types and exported `Titanic_Cleaned.csv`.
- 
-## 3. Superstore Sales Analysis
- 
-**Goal:** Find sales patterns and actionable business insights in 9,994 retail records.
- 
-- Sales grew overall and peak in Q4 every year; Q1 is the weakest quarter.
-- The Consumer segment brings in about 51% of sales.
-- West and East are the leading regions; South has the lowest sales.
-- The top 25% of customers generate about 55% of sales.
-- Discounts above 20% lead to a loss on average.
- 
-**Recommendations:** Prepare stock and campaigns for the holiday season, limit heavy discounting, reward top customers and grow the South and Central regions.
- 
-## 4. Twitter Sentiment Analysis
- 
-**Goal:** Classify tweets as Positive, Negative, Neutral or Irrelevant.
- 
-**Approach:** Cleaned 73,996 tweets (lowercasing, noise removal, tokenisation, stopword removal, stemming), created 5,000 TF-IDF features and used a stratified 80/20 train/test split.
- 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|---|---|---|---|
-| **Logistic Regression** | **69.4%** | **69.4%** | **69.4%** | **69.0%** |
-| Naive Bayes | 64.8% | 66.4% | 64.8% | 63.6% |
- 
-*Precision, recall and F1-score are weighted averages.*
- 
-**Use cases:** Brand monitoring, spotting complaints and tracking campaign response.
- 
----
- 
-## Tech Stack
- 
-Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, NLTK, WordCloud, Jupyter Notebook
- 
-## How to Run
- 
-1. Clone this repository.
-2. Install the dependencies:
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn nltk wordcloud notebook
-   ```
-3. Place these datasets in the same folder as the notebooks:
-   - `ecommerce_customer_data_custom_ratios.csv`
-   - `Titanic-Dataset.csv`
-   - `Sample - Superstore.csv`
-   - `twitter_training.csv`
-4. Run `jupyter notebook` and open any project.
+A portfolio of six Python data-analytics and machine-learning projects completed for the Oasis Infobyte internship. The work moves from cleaning and exploratory analysis to segmentation, regression, and classification.
+
+```mermaid
+flowchart LR
+    A[Raw datasets] --> B[Clean & prepare]
+    B --> C[Explore & visualise]
+    C --> D[Model & evaluate]
+    D --> E[Business insights]
+
+    B --- B1[Titanic cleaning]
+    C --- C1[Retail sales analysis]
+    D --- D1[House prices • Wine quality • Sentiment]
+    E --- E1[Customer segmentation]
+```
+
+## Project summary
+
+| Project | Focus | Highlights |
+| --- | --- | --- |
+| [Customer Segmentation (RFM)](DataAnalystics-L1-Customer%20Segmentation%20Analysis/Customer_Segmentation_RFM_analysis.ipynb) | E-commerce | Builds Recency, Frequency, and Monetary features and uses k-means to identify customer groups for targeted campaigns. |
+| [Titanic Data Cleaning](Data-Analytics-L1-Cleaning%20Data/Titanic_Data_Cleaning.ipynb) | Data preparation | Handles missing values, standardises fields, checks duplicates and outliers, and exports an analysis-ready dataset. |
+| [Superstore Sales Analysis](Data-Analytics-L1-EDA-Retail-Sales/Superstore_Sales.ipynb) | Retail EDA | Examines sales trends, customer segments, regions, products, and the relationship between discounts and profit. |
+| [Twitter Sentiment Analysis](Data-Analytics-L1-Sentiment-Analysis/Twitter_Sentiment_Analysis.ipynb) | NLP classification | Cleans tweets, creates TF-IDF features, and compares Naive Bayes with Logistic Regression for sentiment prediction. |
+| [House Price Prediction](Data-Analytics-L2-TASK%201%20%C2%B7%20Predicting%20House%20Prices%20with%20Linear%20Regression/house_price_prediction_model.ipynb) | Regression | Prepares property data and compares Linear Regression, Ridge, and Lasso using RMSE and R². |
+| [Wine Quality Prediction](Data-Analytics-L2-TASK%202%20%C2%B7%20Wine%20Quality%20Prediction/wine_quality_prediction_model.ipynb) | Classification | Uses chemical properties to predict wine-quality groups and compares Random Forest, SGD, and SVC models. |
+
+## Key results
+
+- Customer segmentation produced three actionable groups: Casual Recent Buyers, Loyal Champions, and At-Risk/Lost customers.
+- Retail analysis found Q4 as the strongest seasonal period and indicated that discounts above 20% tend to reduce average profit.
+- Logistic Regression was the strongest sentiment model, with 69.4% accuracy and a 69.0% weighted F1-score.
+- For wine quality, Random Forest was the best evaluated model, with 70.3% accuracy and a 0.694 macro F1-score.
+- House-price models achieved similar results; the low R² (~0.055) suggests that stronger features or advanced models are needed.
+
+## Repository structure
+
+```text
+OIBSIP/
+├── DataAnalystics-L1-Customer Segmentation Analysis/
+├── Data-Analytics-L1-Cleaning Data/
+├── Data-Analytics-L1-EDA-Retail-Sales/
+├── Data-Analytics-L1-Sentiment-Analysis/
+├── Data-Analytics-L2-TASK 1 · Predicting House Prices with Linear Regression/
+└── Data-Analytics-L2-TASK 2 · Wine Quality Prediction/
+```
+
+Each project directory contains its notebook, input data, and—where available—project-specific documentation or generated visuals.
+
+## Tech stack
+
+Python · Jupyter Notebook · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · NLTK · WordCloud
+
+## Run locally
+
+```bash
+git clone https://github.com/harshaslekar5968-crypto/OIBSIP.git
+cd OIBSIP
+pip install pandas numpy matplotlib seaborn scikit-learn nltk wordcloud notebook
+jupyter notebook
+```
+
+Open a notebook in its project folder and run its cells from top to bottom. Keep the accompanying dataset in the same folder as its notebook.
